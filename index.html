@@ -166,9 +166,29 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
 .foot address{font-style:normal;line-height:1.7;color:var(--white)}
 .legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:.8125rem}
 
+
+/* Prova social: vídeo do 4Talks (só carrega do Instagram depois de um clique) */
+.proof-sec .split{align-items:center}
+.stat{margin-top:30px;display:flex;flex-direction:column;gap:6px}
+.stat strong{font-family:var(--display);font-weight:300;font-size:clamp(2.25rem,5vw,3.75rem);letter-spacing:-.02em;line-height:1.05;color:var(--white)}
+.stat span{font-size:1.0625rem;color:var(--gray)}
+.proof-sec .lead{max-width:44ch}
+.src{margin-top:22px;font-size:.875rem;max-width:46ch}
+.video{max-width:600px;width:100%;justify-self:end}
+.poster{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:40px 24px;min-height:340px;overflow:hidden;isolation:isolate;border-radius:0 0 14px 14px;background:radial-gradient(70% 70% at 50% 40%,rgba(0,144,255,.22),transparent 72%),var(--graphite)}
+.poster .const{opacity:.55;z-index:-1;-webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 20%,transparent 80%)}
+.play{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--cyan);background:rgba(0,144,255,.14);border:1.5px solid rgba(32,200,255,.6);box-shadow:0 0 34px rgba(0,144,255,.45);transition:transform .2s ease,box-shadow .2s ease}
+.play:hover{transform:scale(1.06);box-shadow:0 0 46px rgba(0,144,255,.7)}
+.play svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-left:3px}
+.poster h3{font-size:1.0625rem;line-height:1.4;max-width:26ch}
+.poster small{font-size:.8125rem;color:var(--gray);max-width:36ch}
+.poster a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(32,200,255,.4)}
+.embed{display:block;width:100%;height:520px;border:0;border-radius:0 0 14px 14px;background:var(--black)}
+
 /* Responsivo */
 @media (max-width:900px){
   .hero-grid,.split,.fit,.foot-grid,.gets{grid-template-columns:1fr}
+  .video{justify-self:stretch;max-width:none}
   .steps{grid-template-columns:1fr;gap:0}
   .steps li{padding:0 0 36px 40px}
   .steps li::before{top:3px}
@@ -180,6 +200,8 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
   .btn-sm{display:inline-block;width:auto}
   .flow{padding:22px 20px 6px}
   .win .tag{padding-inline:20px}
+  .embed{height:440px}
+  .poster{min-height:300px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -239,6 +261,26 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
           <p class="tag"><span class="live" aria-hidden="true"></span>Exemplo ilustrativo · dados fictícios</p>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <section class="sec proof-sec" aria-labelledby="prova">
+    <div class="wrap split">
+      <div>
+        <h2 id="prova">Isto já acontece <span class="grad">na&nbsp;ERA Benfica.</span></h2>
+        <p class="stat"><strong>178.000€</strong><span>faturados em 6 meses</span></p>
+        <p class="lead">No 4Talks, o André Rosa, diretor da ERA Benfica, conta o que mudou desde que a primeira resposta aos clientes passou a ser dada por um agente de IA.</p>
+        <p class="src">Fonte: André Rosa, diretor da ERA Benfica, no 4Talks, episódio&nbsp;4.</p>
+      </div>
+      <figure class="win video" id="video" aria-label="Vídeo do 4Talks com o diretor da ERA Benfica">
+        <div class="win-bar" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="win-title">4Talks · episódio 4</span></div>
+        <div class="poster" id="poster">
+          <svg class="const" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#const"/></svg>
+          <button class="play" id="play" type="button" aria-label="Ver o vídeo com o diretor da ERA Benfica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg></button>
+          <h3>Ver a conversa com o diretor da ERA Benfica</h3>
+          <small>O vídeo só carrega, a partir do Instagram, depois de clicares. <a href="https://www.instagram.com/p/Df7JtnKIpK_/" target="_blank" rel="noopener">Abrir no Instagram</a></small>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -421,9 +463,26 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
         <address>Avenida Mouzinho de Albuquerque 48<br>1170-265 Lisboa</address>
       </div>
     </div>
-    <p class="legal">4Improvements, Lda. NIF 518826015. Esta página não recolhe dados pessoais nem usa cookies de seguimento.</p>
+    <p class="legal">4Improvements, Lda. NIF 518826015. Esta página não recolhe dados pessoais nem usa cookies de seguimento. O vídeo do Instagram só carrega se clicares em ver.</p>
   </div>
 </footer>
 
+<script>
+(function(){
+  var btn=document.getElementById('play'),poster=document.getElementById('poster');
+  if(!btn||!poster)return;
+  btn.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.className='embed';
+    f.src='https://www.instagram.com/p/Df7JtnKIpK_/embed/';
+    f.title='Vídeo do 4Talks, episódio 4, com o diretor da ERA Benfica';
+    f.setAttribute('allow','autoplay; encrypted-media; fullscreen');
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    poster.replaceWith(f);
+    f.focus();
+  });
+})();
+</script>
 </body>
 </html>
