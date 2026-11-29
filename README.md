@@ -10,3 +10,4 @@ Landing page estática da 4Improvements para o diagnóstico da operação comerc
 - Fundo animado (canvas) no topo e no fecho, e faixa de logótipos de clientes no topo (`logos/clientes/`, versões a branco das imagens do site 4improvements.com). Com «reduzir movimento» ativo, ambos ficam parados. Sem as duas clínicas dentárias do site, por a página ser para imobiliárias.
 - Topo com o parceiro em destaque (`logos/parceiro-remax-prestige.webp`) e os números do site 4improvements.com. Secções com ilustrações em CSS/SVG que animam ao entrar no ecrã.
 - Vídeos em `videos/` (versões comprimidas para a web, com imagem de capa; `preload="none"`): conversa do 4Talks com o diretor da ERA Benfica e testemunho da Viver nas Ondas. Já não há carregamento a partir do Instagram.
+- `stories/`: imagens dos Instagram Stories, alojadas aqui para o agendamento no Metricool.
