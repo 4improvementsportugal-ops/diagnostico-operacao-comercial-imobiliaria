@@ -322,9 +322,52 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
 .phone{width:100%;max-width:360px;justify-self:center;overflow:hidden}
 .phone video{border-radius:14px}
 
+/* Formulário de qualificação */
+.final-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:start}
+.final h2{font-size:clamp(1.65rem,3vw,2.5rem)}
+#contacto{scroll-margin-top:0}
+.qual{padding:clamp(20px,3vw,32px);background:rgba(6,6,6,.9);border-color:rgba(32,200,255,.35);box-shadow:0 30px 80px -30px rgba(0,144,255,.45)}
+.qual:hover{border-color:rgba(32,200,255,.35);box-shadow:0 30px 80px -30px rgba(0,144,255,.45)}
+.q-progress{display:none;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.q-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .4s ease}
+.q-count{font-family:var(--display);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.q-ready .q-progress{display:block;margin-bottom:16px}
+.q-step{border:0;margin:0;padding:0;min-width:0}
+.q-step+.q-step{margin-top:28px}
+.q-ready .q-step{margin-top:0}
+.q-ready .q-step:not(.current){display:none}
+.q-ready .q-step.current{animation:appear .35s ease both}
+.q-step legend{padding:0;margin:10px 0 16px;font-family:var(--display);font-weight:300;font-size:1.25rem;line-height:1.4;color:var(--white)}
+.q-hint{margin:-8px 0 14px;font-size:.875rem}
+.q-opts{display:grid;gap:10px}
+.q-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:flex;align-items:center;gap:12px;height:100%;padding:13px 16px;border-radius:10px;border:1px solid var(--hair);background:rgba(255,255,255,.02);color:var(--white);font-size:1rem;line-height:1.35;transition:border-color .2s,background .2s,box-shadow .2s}
+.opt span::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid #6b6f76}
+.opt input[type=checkbox]+span::before{border-radius:4px}
+.opt:hover span{border-color:rgba(32,200,255,.5)}
+.opt input:checked+span{border-color:var(--cyan);background:rgba(0,144,255,.16);box-shadow:0 0 18px -4px rgba(32,200,255,.6)}
+.opt input:checked+span::before{border-color:var(--cyan);background:var(--cyan);box-shadow:inset 0 0 0 3px var(--black)}
+.opt input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:3px}
+.qual textarea,.q-field input{display:block;width:100%;padding:13px 16px;border-radius:10px;border:1px solid var(--hair);background:var(--black);color:var(--white);font:400 1rem/1.5 var(--body)}
+.qual textarea{resize:vertical;min-height:110px}
+.qual textarea:focus,.q-field input:focus{border-color:var(--cyan);outline:2px solid rgba(32,200,255,.35);outline-offset:0}
+.q-field{display:block;font-size:.875rem}
+.q-field+.q-field{margin-top:14px}
+.q-field input{margin-top:7px}
+.q-error{min-height:1.4em;margin-top:14px;font-size:.875rem;color:#ff8a8a}
+.q-nav{display:none;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
+.q-ready .q-nav{display:flex}
+.q-nav .btn{cursor:pointer;margin:0 0 0 auto;width:auto}
+.q-back{cursor:pointer;background:none;border:0;padding:10px 0;color:var(--gray);font:500 .9375rem var(--body);text-decoration:underline;text-underline-offset:4px}
+.q-back[hidden]{display:none}
+.q-done{margin-top:18px;font-size:.9375rem;color:var(--white)}
+.q-done a{color:var(--cyan)}
+
 /* Responsivo */
 @media (max-width:900px){
-  .testi-grid,.hero-grid,.split,.fit,.foot-grid,.gets,.results,.offer ul{grid-template-columns:1fr}
+  .final-grid,.testi-grid,.hero-grid,.split,.fit,.foot-grid,.gets,.results,.offer ul{grid-template-columns:1fr}
   .know{grid-template-columns:1fr}
   .know .card,.know .card.k-wide{grid-column:auto}
   .video{justify-self:stretch;max-width:none}
@@ -335,6 +378,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
   .js .steps li:not(.in)::after{transform:scaleY(0)}
 }
 @media (max-width:480px){
+  .q-opts.two{grid-template-columns:1fr}
   .wrap{padding-inline:20px}
   .btn{display:block;text-align:center;width:100%}
   .btn-sm{display:inline-block;width:auto}
@@ -366,7 +410,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
     <div class="wrap">
       <header class="top">
         <a href="https://4improvements.com" aria-label="4Improvements"><img src="logos/4improvements-simbolo-branco.png" width="64" height="25" alt="4Improvements"></a>
-        <a class="btn btn-sm" href="https://wa.me/351963934488?text=Ol%C3%A1%20Pedro%2C%20gostava%20de%20explorar%20as%20minhas%20op%C3%A7%C3%B5es%20com%20o%20vosso%20diagn%C3%B3stico%20para%20a%20minha%20ag%C3%AAncia" target="_blank" rel="noopener">Marcar conversa</a>
+        <a class="btn btn-sm" href="#contacto">Marcar conversa</a>
       </header>
 
       <div class="hero-grid">
@@ -375,7 +419,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
           <h1 id="titulo">Descobre onde a tua agência perde negócios <span class="grad">entre o lead e o contrato.</span></h1>
           <p class="hero-sub">Diagnóstico para brokers e diretores comerciais. Analisamos os dados reais do teu CRM. Em 7 a 10 dias, recebes o mapa das fugas e um plano a 90 dias.</p>
           <div class="hero-actions">
-            <a class="btn" href="https://wa.me/351963934488?text=Ol%C3%A1%20Pedro%2C%20gostava%20de%20explorar%20as%20minhas%20op%C3%A7%C3%B5es%20com%20o%20vosso%20diagn%C3%B3stico%20para%20a%20minha%20ag%C3%AAncia" target="_blank" rel="noopener">Marcar conversa</a>
+            <a class="btn" href="#contacto">Marcar conversa</a>
             <div class="partner">
               <img src="logos/parceiro-remax-prestige.webp" width="166" height="72" alt="RE/MAX Prestige">
               <p><span>Somos parceiros da</span><strong>RE/MAX Prestige</strong></p>
@@ -633,7 +677,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
         </ul>
         <div class="offer-end">
           <p>O relatório é teu. Podes executá-lo com a tua equipa ou com outro fornecedor.</p>
-          <a class="btn" href="https://wa.me/351963934488?text=Ol%C3%A1%20Pedro%2C%20gostava%20de%20explorar%20as%20minhas%20op%C3%A7%C3%B5es%20com%20o%20vosso%20diagn%C3%B3stico%20para%20a%20minha%20ag%C3%AAncia" target="_blank" rel="noopener">Marcar conversa</a>
+          <a class="btn" href="#contacto">Marcar conversa</a>
         </div>
       </div>
     </div>
@@ -648,7 +692,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
           <p>«O Pedro disse que ia fazer e fez.»</p>
           <footer><strong>Alba Leite</strong> · Viver nas Ondas</footer>
         </blockquote>
-        <a class="btn" href="https://wa.me/351963934488?text=Ol%C3%A1%20Pedro%2C%20gostava%20de%20explorar%20as%20minhas%20op%C3%A7%C3%B5es%20com%20o%20vosso%20diagn%C3%B3stico%20para%20a%20minha%20ag%C3%AAncia" target="_blank" rel="noopener">Marcar conversa</a>
+        <a class="btn" href="#contacto">Marcar conversa</a>
       </div>
       <figure class="win phone rv" style="--d:.15s" aria-label="Vídeo do testemunho de Alba Leite, da Viver nas Ondas">
         <video controls preload="none" playsinline width="720" height="1280" poster="videos/testemunho-viver-nas-ondas.jpg">
@@ -717,10 +761,69 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
 
   <section class="sec final" id="contacto" aria-labelledby="final">
     <svg class="const" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#const"/></svg>
-    <div class="wrap">
-      <h2 id="final">O futuro da agência não se espera. <span class="grad">Constrói-se.</span></h2>
-      <p class="lead">Marca uma conversa e descobre onde estás a perder oportunidades.</p>
-      <a class="btn" href="https://wa.me/351963934488?text=Ol%C3%A1%20Pedro%2C%20gostava%20de%20explorar%20as%20minhas%20op%C3%A7%C3%B5es%20com%20o%20vosso%20diagn%C3%B3stico%20para%20a%20minha%20ag%C3%AAncia" target="_blank" rel="noopener">Marcar conversa</a>
+    <div class="wrap final-grid">
+      <div>
+        <h2 id="final">O futuro da agência não se espera. <span class="grad">Constrói-se.</span></h2>
+        <p class="lead">Responde a 5 perguntas rápidas. A conversa abre no teu WhatsApp, com as respostas já escritas.</p>
+      </div>
+
+      <form class="qual card" id="qual" novalidate>
+        <div class="q-progress" aria-hidden="true"><i></i></div>
+        <p class="q-count" aria-live="polite"></p>
+
+        <fieldset class="q-step" data-label="Função">
+          <legend>Qual é a tua função?</legend>
+          <div class="q-opts two">
+                <label class="opt"><input type="radio" name="funcao" value="Broker"><span>Broker</span></label>
+                <label class="opt"><input type="radio" name="funcao" value="Diretor comercial"><span>Diretor comercial</span></label>
+                <label class="opt"><input type="radio" name="funcao" value="Team leader"><span>Team leader</span></label>
+                <label class="opt"><input type="radio" name="funcao" value="Consultor"><span>Consultor</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-step" data-label="Desafios atuais">
+          <legend>Que desafios sentes hoje?</legend>
+          <p class="q-hint">Podes escolher vários.</p>
+          <div class="q-opts">
+                <label class="opt"><input type="checkbox" name="desafios" value="A primeira resposta aos leads demora"><span>A primeira resposta aos leads demora</span></label>
+                <label class="opt"><input type="checkbox" name="desafios" value="Leads que ficam sem follow-up"><span>Leads que ficam sem follow-up</span></label>
+                <label class="opt"><input type="checkbox" name="desafios" value="Não sei que fontes geram negócios"><span>Não sei que fontes geram negócios</span></label>
+                <label class="opt"><input type="checkbox" name="desafios" value="CRM desorganizado ou pouco usado"><span>CRM desorganizado ou pouco usado</span></label>
+                <label class="opt"><input type="checkbox" name="desafios" value="O processo comercial trava negócios"><span>O processo comercial trava negócios</span></label>
+                <label class="opt"><input type="checkbox" name="desafios" value="Outro"><span>Outro</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-step" data-label="Quero resolver">
+          <legend>O que queres resolver primeiro?</legend>
+          <textarea name="resolver" rows="4" maxlength="400" aria-label="O que queres resolver primeiro?" placeholder="Escreve em duas ou três frases."></textarea>
+        </fieldset>
+
+        <fieldset class="q-step" data-label="Consciente dos desafios há">
+          <legend>Há quanto tempo tens consciência destes desafios?</legend>
+          <div class="q-opts">
+                <label class="opt"><input type="radio" name="tempo" value="Há menos de 1 mês"><span>Há menos de 1 mês</span></label>
+                <label class="opt"><input type="radio" name="tempo" value="Entre 1 e 3 meses"><span>Entre 1 e 3 meses</span></label>
+                <label class="opt"><input type="radio" name="tempo" value="Entre 3 e 6 meses"><span>Entre 3 e 6 meses</span></label>
+                <label class="opt"><input type="radio" name="tempo" value="Entre 6 e 12 meses"><span>Entre 6 e 12 meses</span></label>
+                <label class="opt"><input type="radio" name="tempo" value="Há mais de 1 ano"><span>Há mais de 1 ano</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-step">
+          <legend>Como te chamas?</legend>
+          <label class="q-field">Nome<input type="text" name="nome" maxlength="80" autocomplete="name"></label>
+          <label class="q-field">Agência ou equipa<input type="text" name="agencia" maxlength="80" autocomplete="organization"></label>
+        </fieldset>
+
+        <p class="q-error" role="alert"></p>
+        <div class="q-nav">
+          <button type="button" class="q-back">Voltar</button>
+          <button type="submit" class="btn q-next">Continuar</button>
+        </div>
+        <p class="q-done" hidden>O WhatsApp abriu num separador novo. Carrega em enviar para concluir. <a class="q-link" href="https://wa.me/351963934488?text=Ol%C3%A1%20Pedro%2C%20gostava%20de%20explorar%20as%20minhas%20op%C3%A7%C3%B5es%20com%20o%20vosso%20diagn%C3%B3stico%20para%20a%20minha%20ag%C3%AAncia" target="_blank" rel="noopener">Não abriu? Carrega aqui.</a></p>
+        <noscript><a class="btn" href="https://wa.me/351963934488?text=Ol%C3%A1%20Pedro%2C%20gostava%20de%20explorar%20as%20minhas%20op%C3%A7%C3%B5es%20com%20o%20vosso%20diagn%C3%B3stico%20para%20a%20minha%20ag%C3%AAncia">Falar no WhatsApp</a></noscript>
+      </form>
     </div>
   </section>
 </main>
@@ -744,7 +847,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
         <address>Avenida Mouzinho de Albuquerque 48<br>1170-265 Lisboa</address>
       </div>
     </div>
-    <p class="legal">4Improvements, Lda. NIF 518826015. Esta página não recolhe dados pessoais nem usa cookies de seguimento.</p>
+    <p class="legal">4Improvements, Lda. NIF 518826015. Esta página não guarda dados pessoais nem usa cookies de seguimento. As respostas ao formulário seguem apenas na mensagem que envias pelo WhatsApp.</p>
   </div>
 </footer>
 
@@ -822,6 +925,56 @@ h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
 <script>
 /* Só um vídeo a tocar de cada vez */
 document.addEventListener('play',function(e){[].forEach.call(document.querySelectorAll('video'),function(v){if(v!==e.target)v.pause()})},true);
+</script>
+<script>
+/* Formulário de qualificação: um passo de cada vez; no fim abre o WhatsApp com as respostas. Nada é guardado. */
+(function(){
+  var form=document.getElementById('qual');if(!form)return;
+  var steps=[].slice.call(form.querySelectorAll('.q-step')),at=0;
+  var bar=form.querySelector('.q-progress i'),count=form.querySelector('.q-count'),error=form.querySelector('.q-error');
+  var back=form.querySelector('.q-back'),next=form.querySelector('.q-next'),done=form.querySelector('.q-done');
+  var intro='Olá Pedro, gostava de explorar as minhas opções com o vosso diagnóstico para a minha agência';
+  function values(step){
+    return [].slice.call(step.querySelectorAll('input,textarea')).filter(function(f){
+      return f.type==='radio'||f.type==='checkbox'?f.checked:f.value.trim();
+    }).map(function(f){return f.value.trim()});
+  }
+  function problem(step){
+    if(step.querySelector('[name=nome]'))return form.elements.nome.value.trim()?'':'Escreve o teu nome.';
+    if(values(step).length)return '';
+    return step.querySelector('textarea')?'Escreve o que queres resolver.':'Escolhe uma opção.';
+  }
+  function show(i,focus){
+    at=i;
+    steps.forEach(function(s,n){s.classList.toggle('current',n===i)});
+    bar.style.width=((i+1)/steps.length*100)+'%';
+    count.textContent='Pergunta '+(i+1)+' de '+steps.length;
+    back.hidden=i===0;
+    next.textContent=i===steps.length-1?'Enviar no WhatsApp':'Continuar';
+    error.textContent='';done.hidden=true;
+    if(focus){var f=steps[i].querySelector('input,textarea');if(f)f.focus({preventScroll:true})}
+  }
+  back.addEventListener('click',function(){show(at-1,true)});
+  form.addEventListener('change',function(){error.textContent=''});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=problem(steps[at]);
+    if(p){error.textContent=p;return}
+    if(at<steps.length-1){show(at+1,true);return}
+    var lines=[intro,'','Nome: '+form.elements.nome.value.trim()];
+    if(form.elements.agencia.value.trim())lines.push('Agência ou equipa: '+form.elements.agencia.value.trim());
+    steps.forEach(function(s){
+      var label=s.getAttribute('data-label');
+      if(label)lines.push(label+': '+values(s).join('; '));
+    });
+    var url='https://wa.me/351963934488?text='+encodeURIComponent(lines.join('\n'));
+    form.querySelector('.q-link').href=url;
+    window.open(url,'_blank','noopener');
+    done.hidden=false;
+  });
+  form.classList.add('q-ready');
+  show(0,false);
+})();
 </script>
 </body>
 </html>

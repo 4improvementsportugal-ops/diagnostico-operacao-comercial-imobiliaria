@@ -4,7 +4,7 @@ Landing page estática da 4Improvements para o diagnóstico da operação comerc
 
 - Sem dependências nem build: `index.html`, `fonts/` (Lexend Giga e Inter Tight, licença OFL, alojadas localmente), `logos/` e `favicon.png`.
 - Sem tracking, pixels ou cookies.
-- Todos os botões «Marcar conversa» abrem o WhatsApp (`wa.me`) com a mensagem já escrita. Para mudar o número ou o texto, editar o `href` desses botões em `index.html`.
+- Os botões «Marcar conversa» levam ao formulário de qualificação (secção `#contacto`, 5 passos). No fim abre o WhatsApp (`wa.me`) com a mensagem e as respostas já escritas; a página não guarda nem envia dados para nenhum servidor. O número e o texto estão no formulário e no script em `index.html`.
 - Cores, tipografia, elementos (constelação, grelha, janela, etiquetas) e tom («tu», português de Portugal) seguem o guia de identidade.
 - Publicação: GitHub Pages a partir da raiz do branch `main`.
 - Fundo animado (canvas) no topo e no fecho, e faixa de logótipos de clientes no topo (`logos/clientes/`, versões a branco das imagens do site 4improvements.com). Com «reduzir movimento» ativo, ambos ficam parados. Sem as duas clínicas dentárias do site, por a página ser para imobiliárias.
