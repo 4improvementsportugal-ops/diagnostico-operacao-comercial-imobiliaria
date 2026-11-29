@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico da operação comercial imobiliária | 4Improvements</title>
+<meta name="description" content="Descobre onde a tua agência imobiliária perde negócios entre o lead e o contrato. Diagnóstico com os dados reais do teu CRM, mapa das fugas e plano a 90 dias.">
+<meta name="theme-color" content="#010101">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Diagnóstico da operação comercial imobiliária | 4Improvements">
+<meta property="og:description" content="Mapa das fugas entre o lead e o contrato, estimativa de impacto e plano a 90 dias, com os dados reais da tua agência.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="fonts/lexend-giga-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Diagnóstico da operação comercial imobiliária","provider":{"@type":"Organization","name":"4Improvements, Lda.","email":"4improvementsportugal@gmail.com","telephone":"+351928462112","address":{"@type":"PostalAddress","streetAddress":"Avenida Mouzinho de Albuquerque 48","postalCode":"1170-265","addressLocality":"Lisboa","addressCountry":"PT"}},"areaServed":"PT","audience":{"@type":"BusinessAudience","name":"Brokers e diretores comerciais de agências imobiliárias"},"description":"Análise dos dados reais do CRM de uma agência imobiliária, com mapa das fugas entre o lead e o contrato, estimativa de impacto e plano a 90 dias."}
+</script>
+<style>
+@font-face{font-family:"Lexend Giga";src:url("fonts/lexend-giga-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("fonts/inter-tight-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --black:#010101;
+  --graphite:#060606;
+  --graphite-2:#0D0D0D;
+  --white:#F8F8F8;
+  --gray:#9B9FA5;
+  --blue:#0090FF;
+  --cyan:#20C8FF;
+  --deep:#11338A;
+  --red:#E62C2C;
+  --hair:rgba(255,255,255,.1);
+  --display:"Lexend Giga",system-ui,sans-serif;
+  --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--black)}
+body{margin:0;background:var(--black);color:var(--gray);font-family:var(--body);font-weight:400;font-size:1.125rem;line-height:1.56;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:300;color:var(--white);letter-spacing:-.02em;margin:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:4px}
+
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:28px;position:relative}
+.sec{position:relative;padding-block:clamp(72px,9vw,128px);border-top:1px solid rgba(255,255,255,.06)}
+.sec-alt{background:var(--graphite)}
+
+/* Regra dos títulos: a segunda parte, a que conclui, em degradê azul→ciano */
+.grad{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cyan);-webkit-box-decoration-break:slice;box-decoration-break:slice}
+h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.28}
+
+/* Botão: degradê azul profundo→azul, fio de luz no topo, texto em maiúsculas */
+.btn{display:inline-block;background:linear-gradient(135deg,var(--deep) 0%,var(--blue) 150%);color:var(--white);font-family:var(--body);font-weight:600;font-size:.875rem;letter-spacing:.025em;text-transform:uppercase;line-height:1.2;text-decoration:none;padding:17px 28px;border-radius:10px;border:1px solid rgba(32,200,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 0 28px rgba(0,144,255,.22);transition:box-shadow .2s ease,transform .2s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 36px rgba(0,144,255,.42)}
+.btn-sm{padding:12px 18px}
+
+/* Etiqueta: pílula escura com ponto aceso */
+.pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:400;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:999px;padding:9px 16px}
+.live{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 9px 1px var(--blue);flex:none}
+
+/* Cabeçalho */
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:28px 40px;position:relative;z-index:2}
+.top img{width:64px;height:auto}
+
+/* Hero */
+.hero{position:relative;padding-block:clamp(24px,5vw,56px) clamp(72px,9vw,120px);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 55% at 78% 22%,rgba(0,144,255,.2),transparent 70%),radial-gradient(40% 40% at 8% 90%,rgba(17,51,138,.28),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 25%,transparent 78%)}
+.const{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 60% 40%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 75% 75% at 60% 40%,#000 20%,transparent 80%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,84px);align-items:center}
+.hero h1{margin-top:26px;font-size:clamp(1.75rem,3.5vw,3.125rem);line-height:1.24}
+.hero-sub{margin-top:26px;max-width:50ch}
+.hero-actions{margin-top:34px}
+.price-note{margin-top:16px;font-size:.9375rem;max-width:46ch}
+.proof{margin-top:40px;padding-top:22px;border-top:1px solid var(--hair);font-size:.9375rem;max-width:52ch}
+.proof strong{color:var(--white);font-weight:600}
+
+/* Janela com o percurso de um lead */
+.win{margin:0;background:var(--graphite);border:1px solid var(--hair);border-radius:14px;box-shadow:0 30px 80px -30px rgba(0,144,255,.35),0 0 0 1px rgba(0,0,0,.4)}
+.win-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--hair)}
+.win-bar .d{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+.win-title{margin-left:12px;font-size:.8125rem;color:var(--gray)}
+.flow{list-style:none;margin:0;padding:26px 26px 8px}
+.flow li{position:relative;padding-left:36px}
+.node{padding-bottom:0}
+.pt{position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:50%;background:var(--black);border:2px solid var(--cyan);box-shadow:0 0 12px rgba(32,200,255,.65)}
+.node time{display:block;font-family:var(--display);font-weight:300;font-size:.8125rem;color:var(--white);line-height:1.5}
+.node p{font-size:.9375rem;line-height:1.4;margin-top:2px;color:var(--gray)}
+.dashed{padding-bottom:26px}
+.dashed::before{content:"";position:absolute;left:5.75px;top:24px;bottom:2px;border-left:1.5px dashed rgba(32,200,255,.5)}
+.leak{min-height:104px;display:flex;align-items:center}
+.redbar{position:absolute;left:4.25px;top:2px;bottom:-2px;width:4px;border-radius:2px;background:var(--red);box-shadow:0 0 16px 1px rgba(230,44,44,.65);transform-origin:top;animation:grow 1.3s cubic-bezier(.2,.7,.2,1) .4s both}
+.leak p{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;animation:appear .5s ease 1.4s both}
+.leak strong{font-family:var(--display);font-weight:300;font-size:1.875rem;letter-spacing:-.02em;color:var(--white)}
+.leak span{font-size:.9375rem;color:var(--gray)}
+.lost .pt{border-color:var(--red);box-shadow:0 0 12px rgba(230,44,44,.7)}
+.win .tag{margin:0;padding:18px 26px 22px;display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border-top:1px solid var(--hair);margin-top:20px}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+
+/* Listas */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.lead{margin-top:20px;max-width:38ch}
+.ruled{list-style:none;margin:0;padding:0}
+.ruled li{padding-block:26px;border-top:1px solid var(--hair)}
+.ruled li:last-child{border-bottom:1px solid var(--hair)}
+.ruled h3{font-size:1.0625rem;line-height:1.4}
+.ruled p{margin-top:8px;max-width:54ch}
+
+/* Como funciona: nós ligados por linhas tracejadas */
+.steps{list-style:none;margin:clamp(44px,5vw,68px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.steps li{position:relative;padding-top:44px}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--black);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(32,200,255,.7)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:26px;right:-24px;top:6px;border-top:1.5px dashed rgba(32,200,255,.45)}
+.step-n{font-family:var(--display);font-weight:400;font-size:.6875rem;letter-spacing:.12em;color:var(--cyan)}
+.steps h3{margin-top:10px;font-size:1.125rem;line-height:1.35}
+.step-when{margin-top:6px;font-weight:600;font-size:.9375rem;color:var(--white)}
+.step-text{margin-top:12px}
+
+/* O que recebes: ícone de linha em caixa azul */
+.gets{list-style:none;margin:clamp(40px,5vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,56px) clamp(32px,6vw,88px)}
+.gets li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;align-items:start}
+.ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(17,51,138,.75),rgba(0,144,255,.28));border:1px solid rgba(32,200,255,.3);color:var(--cyan)}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gets h3{font-size:1.0625rem;line-height:1.4}
+.gets p{margin-top:8px}
+
+/* Para quem é */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,56px)}
+.fit h3{font-size:1.125rem}
+.fit ul{list-style:none;margin:20px 0 0;padding:0}
+.fit li{padding:17px 0 17px 36px;border-top:1px solid var(--hair);position:relative}
+.fit li::before{content:"";position:absolute;left:0;top:27px;width:18px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 8px rgba(32,200,255,.6)}
+.fit-no li::before{background:#4A4D52;box-shadow:none}
+.fit-yes li{color:var(--white)}
+
+/* FAQ */
+.faq{margin-top:clamp(36px,5vw,56px);max-width:840px}
+.faq details{border-top:1px solid var(--hair)}
+.faq details:last-child{border-bottom:1px solid var(--hair)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-family:var(--display);font-weight:300;font-size:1.0625rem;color:var(--white);letter-spacing:-.02em;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.6px solid var(--cyan);border-bottom:1.6px solid var(--cyan);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s ease}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.faq .answer{padding:0 0 26px;max-width:62ch}
+
+/* CTA final */
+.final{position:relative;overflow:hidden;isolation:isolate;background:var(--black)}
+.final::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(55% 70% at 30% 100%,rgba(0,144,255,.24),transparent 70%)}
+.final .const{opacity:.6;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 70% 50%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 70% 50%,#000 15%,transparent 75%)}
+.final h2{font-size:clamp(1.65rem,3.4vw,2.875rem);line-height:1.25;max-width:20ch}
+.final .lead{max-width:44ch;font-size:1.1875rem}
+.final .btn{margin-top:34px}
+
+/* Rodapé */
+.foot{background:var(--black);border-top:1px solid rgba(255,255,255,.08);padding-block:56px 36px;font-size:.9375rem}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+.foot .logo{width:180px;height:auto;margin:6px 0 24px}
+.foot p{max-width:32ch}
+.foot a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.28)}
+.foot a:hover{border-color:var(--cyan);color:var(--white)}
+.foot-title{font-family:var(--display);font-weight:400;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.foot address{font-style:normal;line-height:1.7;color:var(--white)}
+.legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:.8125rem}
+
+/* Responsivo */
+@media (max-width:900px){
+  .hero-grid,.split,.fit,.foot-grid,.gets{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps li{padding:0 0 36px 40px}
+  .steps li::before{top:3px}
+  .steps li:not(:last-child)::after{left:6.25px;right:auto;top:24px;bottom:4px;border-top:0;border-left:1.5px dashed rgba(32,200,255,.45)}
+}
+@media (max-width:480px){
+  .wrap{padding-inline:20px}
+  .btn{display:block;text-align:center;width:100%}
+  .btn-sm{display:inline-block;width:auto}
+  .flow{padding:22px 20px 6px}
+  .win .tag{padding-inline:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .redbar,.leak p{animation:none}
+  .btn,.faq summary::after{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="const" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice"><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="462" y1="186" x2="486" y2="61"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="462" y1="186" x2="333" y2="215"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="213" y1="678" x2="341" y2="666"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="213" y1="678" x2="89" y2="585"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="690" y1="517" x2="597" y2="452"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="690" y1="517" x2="753" y2="614"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="662" y1="296" x2="780" y2="252"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="662" y1="296" x2="760" y2="389"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="869" y1="435" x2="862" y2="547"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="869" y1="435" x2="760" y2="389"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="994" y1="336" x2="893" y2="288"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="994" y1="336" x2="869" y2="435"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="200" y1="128" x2="200" y2="257"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="200" y1="128" x2="45" y2="117"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="859" y1="141" x2="736" y2="82"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="859" y1="141" x2="780" y2="252"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="89" y1="585" x2="165" y2="502"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="89" y1="585" x2="34" y2="487"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="996" y1="175" x2="973" y2="41"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="996" y1="175" x2="859" y2="141"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="862" y1="547" x2="753" y2="614"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="165" y1="502" x2="285" y2="507"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="819" y1="726" x2="753" y2="614"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="819" y1="726" x2="862" y2="547"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="82" y1="249" x2="200" y2="257"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="82" y1="249" x2="45" y2="117"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="492" y1="498" x2="582" y2="563"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="492" y1="498" x2="597" y2="452"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="646" y1="654" x2="582" y2="563"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="646" y1="654" x2="753" y2="614"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="780" y1="252" x2="893" y2="288"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1035" y1="561" x2="1146" y2="663"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1035" y1="561" x2="1004" y2="712"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1004" y1="712" x2="1146" y2="663"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="300" y1="335" x2="333" y2="215"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="300" y1="335" x2="200" y2="257"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="496" y1="344" x2="597" y2="452"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="496" y1="344" x2="492" y2="498"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1142" y1="219" x2="996" y2="175"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1142" y1="219" x2="1169" y2="374"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="341" y1="666" x2="461" y2="657"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="461" y1="657" x2="542" y2="731"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="285" y1="507" x2="341" y2="666"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="973" y1="41" x2="859" y2="141"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="103" y1="387" x2="34" y2="487"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="103" y1="387" x2="165" y2="502"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="616" y1="127" x2="736" y2="82"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="616" y1="127" x2="486" y2="61"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="334" y1="37" x2="486" y2="61"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="334" y1="37" x2="200" y2="128"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1180" y1="502" x2="1169" y2="374"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1180" y1="502" x2="1035" y2="561"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="39" y1="702" x2="89" y2="585"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="39" y1="702" x2="213" y2="678"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1125" y1="33" x2="973" y2="41"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="1125" y1="33" x2="1142" y2="219"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="597" y1="452" x2="582" y2="563"/><line stroke="#20C8FF" stroke-opacity=".22" stroke-width="1" x1="542" y1="731" x2="646" y2="654"/><circle cx="462" cy="186" r="3" fill="#20C8FF" style="filter:drop-shadow(0 0 5px rgba(32,200,255,.9))"/><circle cx="213" cy="678" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="690" cy="517" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="662" cy="296" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="869" cy="435" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="994" cy="336" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="200" cy="128" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="859" cy="141" r="3" fill="#20C8FF" style="filter:drop-shadow(0 0 5px rgba(32,200,255,.9))"/><circle cx="89" cy="585" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="996" cy="175" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="862" cy="547" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="165" cy="502" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="819" cy="726" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="82" cy="249" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="492" cy="498" r="3" fill="#20C8FF" style="filter:drop-shadow(0 0 5px rgba(32,200,255,.9))"/><circle cx="45" cy="117" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="646" cy="654" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="780" cy="252" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="1035" cy="561" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="1004" cy="712" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="300" cy="335" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="496" cy="344" r="3" fill="#20C8FF" style="filter:drop-shadow(0 0 5px rgba(32,200,255,.9))"/><circle cx="1142" cy="219" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="341" cy="666" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="461" cy="657" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="200" cy="257" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="285" cy="507" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="1146" cy="663" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="973" cy="41" r="3" fill="#20C8FF" style="filter:drop-shadow(0 0 5px rgba(32,200,255,.9))"/><circle cx="760" cy="389" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="103" cy="387" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="616" cy="127" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="334" cy="37" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="582" cy="563" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="1180" cy="502" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="893" cy="288" r="3" fill="#20C8FF" style="filter:drop-shadow(0 0 5px rgba(32,200,255,.9))"/><circle cx="34" cy="487" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="39" cy="702" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="736" cy="82" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="333" cy="215" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="1125" cy="33" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="486" cy="61" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="1169" cy="374" r="3" fill="#20C8FF" style="filter:drop-shadow(0 0 5px rgba(32,200,255,.9))"/><circle cx="753" cy="614" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="597" cy="452" r="1.8" fill="#20C8FF" fill-opacity=".55"/><circle cx="542" cy="731" r="1.8" fill="#20C8FF" fill-opacity=".55"/></symbol></svg>
+
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <svg class="const" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#const"/></svg>
+    <div class="wrap">
+      <header class="top">
+        <a href="https://4improvements.com" aria-label="4Improvements"><img src="logos/4improvements-simbolo-branco.png" width="64" height="25" alt="4Improvements"></a>
+        <a class="btn btn-sm" href="#contacto">Marcar conversa</a>
+      </header>
+
+      <div class="hero-grid">
+        <div>
+          <span class="pill"><span class="live" aria-hidden="true"></span>Diagnóstico da operação comercial</span>
+          <h1 id="titulo">Descobre onde a tua agência perde negócios <span class="grad">entre o lead e o contrato.</span></h1>
+          <p class="hero-sub">Diagnóstico para brokers e diretores comerciais. Analisamos os dados reais do teu CRM. Em 7 a 10 dias, recebes o mapa das fugas e um plano a 90 dias.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contacto">Marcar conversa</a>
+            <p class="price-note">Preço fixo, comunicado antes de começares. Abatido na primeira mensalidade se avançares para a implementação.</p>
+          </div>
+          <p class="proof"><strong>A 4Improvements trabalha com mais de 20 agências e equipas imobiliárias em Portugal,</strong> incluindo a REMAX Prestige.</p>
+        </div>
+
+        <figure class="win" aria-label="Exemplo ilustrativo do percurso de um lead">
+          <div class="win-bar" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="win-title">Percurso de um lead</span></div>
+          <ol class="flow">
+            <li class="node">
+              <span class="pt" aria-hidden="true"></span>
+              <time>Sexta, 18:42</time>
+              <p>O lead entra pelo Idealista.</p>
+            </li>
+            <li class="leak">
+              <span class="redbar" aria-hidden="true"></span>
+              <p><strong>63 h</strong><span>sem qualquer resposta</span></p>
+            </li>
+            <li class="node dashed">
+              <span class="pt" aria-hidden="true"></span>
+              <time>Segunda, 09:45</time>
+              <p>Primeiro contacto do consultor.</p>
+            </li>
+            <li class="node lost">
+              <span class="pt" aria-hidden="true"></span>
+              <time>Dia 7</time>
+              <p>Sem follow-up. O lead fica arquivado no CRM.</p>
+            </li>
+          </ol>
+          <p class="tag"><span class="live" aria-hidden="true"></span>Exemplo ilustrativo · dados fictícios</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" aria-labelledby="saber">
+    <div class="wrap split">
+      <div>
+        <h2 id="saber">O que vais ficar <span class="grad">a&nbsp;saber.</span></h2>
+        <p class="lead">Respostas com números da tua operação, não com impressões.</p>
+      </div>
+      <ul class="ruled">
+        <li>
+          <h3>Quanto demora a primeira resposta</h3>
+          <p>Por fonte, dia e hora. Incluindo os leads que ficam sem resposta ao fim de semana.</p>
+        </li>
+        <li>
+          <h3>Quantos leads ficam sem follow-up</h3>
+          <p>E em que fase do funil desaparecem.</p>
+        </li>
+        <li>
+          <h3>Que fontes geram negócios e quais só geram volume</h3>
+          <p>Cruzamos cada fonte de leads com os contratos que realmente fecharam.</p>
+        </li>
+        <li>
+          <h3>Se o CRM reflete o trabalho real</h3>
+          <p>Registos em falta, fases desatualizadas e contactos duplicados.</p>
+        </li>
+        <li>
+          <h3>Que passos do processo travam mais negócios</h3>
+          <p>Analisamos o processo, não as pessoas.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="como">
+    <div class="wrap">
+      <h2 id="como">Como funciona, <span class="grad">em três passos.</span></h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n">01</span>
+          <h3>Conversa inicial</h3>
+          <p class="step-when">30 a 45 minutos</p>
+          <p class="step-text">Percebemos como funciona a operação, que CRM e fontes de leads usas, e que dados é possível extrair.</p>
+        </li>
+        <li>
+          <span class="step-n">02</span>
+          <h3>Análise dos dados</h3>
+          <p class="step-when">Até 7 dias úteis</p>
+          <p class="step-text">Trabalhamos sobre uma exportação do CRM dos últimos 60 a 90 dias. Podes anonimizar nomes e contactos antes de a enviar.</p>
+        </li>
+        <li>
+          <span class="step-n">03</span>
+          <h3>Apresentação</h3>
+          <p class="step-when">Reunião de 45 minutos</p>
+          <p class="step-text">Com o broker e o diretor comercial. Sais da reunião com prioridades e a decisão do que fazer primeiro.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" aria-labelledby="recebes">
+    <div class="wrap">
+      <h2 id="recebes">O que recebes, <span class="grad">para decidir.</span></h2>
+      <p class="lead">O relatório é teu. Podes executá-lo com a tua equipa ou com outro fornecedor.</p>
+      <ul class="gets">
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></svg></span>
+          <div>
+            <h3>Mapa das fugas</h3>
+            <p>O percurso do lead ao contrato e os pontos onde se perdem oportunidades.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></span>
+          <div>
+            <h3>Estimativa de impacto</h3>
+            <p>As oportunidades e a faturação que cada fuga pode representar. É uma estimativa, não uma promessa.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>
+          <div>
+            <h3>Plano a 90 dias</h3>
+            <p>Três a quatro prioridades por ordem de impacto, com esforço estimado e responsável.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></span>
+          <div>
+            <h3>Reunião de apresentação</h3>
+            <p>Discutes os números com quem decide e sais com o próximo passo acordado.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="para-quem">
+    <div class="wrap">
+      <h2 id="para-quem">Para quem é, <span class="grad">e para quem não é.</span></h2>
+      <div class="fit">
+        <div class="fit-yes">
+          <h3>É para ti se</h3>
+          <ul>
+            <li>Diriges uma agência ou equipa que faz +1M€/ano.</li>
+            <li>Tens um CRM ou um registo de leads, mesmo imperfeito.</li>
+            <li>Queres decidir com números e não com impressões.</li>
+          </ul>
+        </div>
+        <div class="fit-no">
+          <h3>Não é para ti se</h3>
+          <ul>
+            <li>Ainda não registas os leads em lado nenhum.</li>
+            <li>Procuras apenas uma ferramenta ou um chatbot.</li>
+            <li>Esperas resultados garantidos de um diagnóstico.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" aria-labelledby="faq">
+    <div class="wrap">
+      <h2 id="faq">Perguntas <span class="grad">frequentes.</span></h2>
+      <div class="faq">
+        <details>
+          <summary>Quanto custa?</summary>
+          <p class="answer">O valor é fixo e comunicado na conversa inicial, antes de começares. Se avançares para a implementação, é abatido na primeira mensalidade.</p>
+        </details>
+        <details>
+          <summary>Que dados são necessários?</summary>
+          <p class="answer">Uma exportação do CRM com os leads dos últimos 60 a 90 dias: data de entrada, fonte, fase, datas de contacto e resultado. Podes anonimizar nomes e contactos antes de a enviar.</p>
+        </details>
+        <details>
+          <summary>E se o meu CRM estiver desorganizado?</summary>
+          <p class="answer">É frequente, e faz parte do diagnóstico. Dizemos-te o que está em falta e o que ainda é possível medir.</p>
+        </details>
+        <details>
+          <summary>Sou obrigado a contratar a implementação?</summary>
+          <p class="answer">Não. O relatório e o plano são teus. Podes executá-los com a tua equipa ou com outro fornecedor.</p>
+        </details>
+        <details>
+          <summary>Garantem resultados?</summary>
+          <p class="answer">Não. O diagnóstico entrega números, estimativas e prioridades. Os resultados dependem do que decidires executar.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo exige da minha equipa?</summary>
+          <p class="answer">Duas reuniões de cerca de 45 minutos e uma pessoa que exporte os dados do CRM.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec final" id="contacto" aria-labelledby="final">
+    <svg class="const" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#const"/></svg>
+    <div class="wrap">
+      <h2 id="final">O futuro da agência não se espera. <span class="grad">Constrói-se.</span></h2>
+      <p class="lead">Marca uma conversa e descobre onde estás a perder oportunidades.</p>
+      <a class="btn" href="mailto:4improvementsportugal@gmail.com?subject=Diagn%C3%B3stico%20da%20opera%C3%A7%C3%A3o%20comercial&amp;body=Ol%C3%A1%2C%20gostaria%20de%20marcar%20uma%20conversa%20sobre%20o%20diagn%C3%B3stico%20da%20opera%C3%A7%C3%A3o%20comercial.%0A%0AAg%C3%AAncia%3A%0ANome%3A%0ATelefone%3A">Marcar conversa</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="https://4improvements.com" aria-label="4Improvements" style="border:0;display:inline-block"><img class="logo" src="logos/4improvements-logo-branco.png" width="180" height="76" alt="4Improvements"></a>
+        <p>Tudo conectado para que a tua empresa possa ir mais longe.</p>
+      </div>
+      <div>
+        <p class="foot-title">Contacto</p>
+        <address>
+          <a href="mailto:4improvementsportugal@gmail.com">4improvementsportugal@gmail.com</a><br>
+          <a href="tel:+351928462112">+351 928 462 112</a>
+        </address>
+      </div>
+      <div>
+        <p class="foot-title">Sede</p>
+        <address>Avenida Mouzinho de Albuquerque 48<br>1170-265 Lisboa</address>
+      </div>
+    </div>
+    <p class="legal">4Improvements, Lda. NIF 518826015. Esta página não recolhe dados pessoais nem usa cookies de seguimento.</p>
+  </div>
+</footer>
+
+</body>
+</html>
